@@ -13,7 +13,6 @@ topic here, or the module the comment sits in, says the same thing.
 | Auth | Clerk. Convex checks Clerk JWTs from the `convex` template (`convex/auth.config.ts`); the web app uses `ConvexProviderWithClerk`. |
 | Chat agent | Vercel AI SDK through the Convex Agent component (`@convex-dev/agent`), in Convex actions. OpenAI Responses API. |
 | Dashboards | OpenUI Cloud builds each journal's dashboard from read-only data tools (`convex/lib/dashboards.ts`). |
-| MCP server | `mcp/`, a FastMCP server that reaches Convex through one HTTP route with a shared secret (`convex/mcp.ts`). |
 
 ## Layout
 
@@ -25,7 +24,6 @@ topic here, or the module the comment sits in, says the same thing.
 | `convex/lib/` | The logic behind them, mostly pure and unit tested: P&L ledger (`pnl.ts`), Zerodha parser (`zerodha.ts`), IST helpers (`ist.ts`), matching (`executions.ts`), rules and trade counting (`habits.ts`, `rules.ts`), save cards (`saves.ts`) and so on |
 | `convex/journalAgent.ts`, `convex/journalTools.ts` | The agent: instructions, tools, and the internal functions the tools call |
 | `convex/fixtures/`, `test/` | Test fixtures and helpers |
-| `mcp/` | The MCP server and its UI views; see `mcp/README.md` |
 | `openui/` | The dashboard component library and its generated spec |
 | `tooling/` | Build helpers (Worker target) |
 
@@ -100,7 +98,7 @@ Convex environment variables (`npx convex env set NAME value`, declared in `conv
 | `VAYU_CHAT_MODEL` | Optional chat model override |
 | `THESYS_API_KEY`, `VAYU_DASHBOARD_MODEL` | Live dashboards; unset means dashboards are off |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Web push reminders |
-| `MCP_SERVICE_SECRET` | The MCP bridge (`POST /mcp/v1`) |
+| `MCP_SERVICE_SECRET` | The MCP bridge (`POST /mcp/v1`, `convex/mcp.ts`) for an MCP server that isn't released yet; unset = off |
 | `MCP_ALLOW_DEV_OWNERS` | Dev only: lets the bridge act as `dev-smoke|…` owners |
 
 Web app variables (`.env.local`, or the Worker's settings): `NEXT_PUBLIC_CONVEX_URL`, `NEXT_PUBLIC_CONVEX_SITE_URL`,

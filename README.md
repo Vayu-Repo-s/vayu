@@ -12,8 +12,7 @@ unknown P&L stays unknown, never zero. It never places trades.
 - **Reviews and memory:** day and week reviews with citations; patterns you confirm and rules you write, checked
   against your trades each day.
 - **Dashboards:** one live dashboard per journal, built and edited from chat with OpenUI Cloud.
-- **Side doors:** an MCP server (`mcp/`) so ChatGPT or Claude can read your dashboard, import a tradebook and add
-  notes; web push reminders for a daily log and a weekly review.
+- **Reminders:** web push reminders for a daily log and a weekly review.
 
 ## Stack
 
@@ -37,8 +36,7 @@ API key.
 5. `npm run dev` and open http://localhost:3000.
 
 Optional Convex variables: `VAYU_CHAT_MODEL` (chat model), `THESYS_API_KEY` and `VAYU_DASHBOARD_MODEL` (live
-dashboards), `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `VAPID_SUBJECT` (web push reminders), `MCP_SERVICE_SECRET`
-(the MCP bridge; see [mcp/README.md](mcp/README.md)).
+dashboards) and `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `VAPID_SUBJECT` (web push reminders).
 
 ## Checks
 
