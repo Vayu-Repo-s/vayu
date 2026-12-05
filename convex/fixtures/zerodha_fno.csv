@@ -1,0 +1,2 @@
+﻿symbol,isin,trade_date,exchange,segment,series,trade_type,auction,quantity,price,trade_id,order_id,order_execution_time,expiry_date
+"NIFTY26DEC24500CE",,24-11-2026,NFO,FO,,sell,false,75,120.5,"5001",1400000000000001,24-11-2026 14:10:00,29-12-2026

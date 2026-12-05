@@ -1,0 +1,11 @@
+]]>openui:content?artifact_id=art_6q75uNxPcgdvYwH1j7TxY&type=dashboard
+root = Dashboard([filters, activitySection])
+$period = "this_week"
+activity = Query("get_activity", {period: $period}, {fromDate: "", toDate: "", period: "", today: "", clamped: false, rangeNote: "", countingRule: "", countingRuleText: "", totals: {tradesOpened: 0, reversals: 0, fills: 0, orders: 0, closes: 0, winningCloses: 0, losingCloses: 0, notes: 0, unclearReasons: 0, realizedRupees: 0, pnlStatus: "", pnlLabel: "", unknownQuantity: 0, tradingDays: 0, stayedOutDays: 0, daysMayBeIncomplete: 0}, days: [], bySymbol: [], truncated: false})
+filters = FilterBar([PeriodPicker($period, [{value: "this_week", label: "This week"}, {value: "last_week", label: "Last week"}, {value: "this_month", label: "This month"}, {value: "last_month", label: "Last month"}])])
+activityKpis = Kpis([Kpi("Trades opened", activity.totals.tradesOpened, "number", null, null, "Position openings, not every fill"), Kpi("Trading days", activity.totals.tradingDays, "number"), Kpi("Stayed-out days", activity.totals.stayedOutDays, "number"), Kpi("Orders without a recorded reason", activity.totals.unclearReasons, "number", null, "down")])
+activityBars = TimeSeries(activity.days.date, [Series("Trades opened", activity.days.tradesOpened)], "line", "number", false, null, null, null, "linear")
+activityCard = Card("Trades opened per day", [activityBars], "full", "Position openings, not every fill")
+activityRow = Row([activityCard])
+activitySection = Section("Trading activity", [activityKpis, activityRow], activity.rangeNote)
+]]>openui:end

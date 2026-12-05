@@ -1,0 +1,19 @@
+{
+  "clamped": false,
+  "countedTrades": [],
+  "currentLimit": null,
+  "days": [],
+  "fromDate": "2026-11-23",
+  "inProgressAtLimitDays": 0,
+  "limit": 3,
+  "limitChangeNote": null,
+  "period": "custom",
+  "rangeNote": null,
+  "reachedLimitDays": 0,
+  "resultLabel": "No trade limit tracked for this period.",
+  "shortResult": "No trade limit tracked for this period",
+  "stoppedAtLimitDays": 0,
+  "toDate": "2026-11-25",
+  "today": "2026-11-28",
+  "tracking": false
+}

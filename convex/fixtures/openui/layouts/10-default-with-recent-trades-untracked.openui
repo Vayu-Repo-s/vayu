@@ -1,0 +1,37 @@
+]]>openui:content?artifact_id=art_LWprlIKDM-iyiAJjE4IzI&type=dashboard&name=My+trading
+root = Dashboard([filters, lead, main])
+$period = "this_week"
+pnl = Query("get_pnl", {period: $period}, {fromDate: "", toDate: "", period: "", today: "", clamped: false, rangeNote: "", realizedRupees: null, pnlStatus: "", pnlLabel: "Loading…", unknownQuantity: 0, winningCloses: 0, losingCloses: 0, chargesIncluded: false, days: [], byInstrument: [], unknownPnl: [], assumptions: []})
+activity = Query("get_activity", {period: $period}, {fromDate: "", toDate: "", period: "", today: "", clamped: false, rangeNote: "", countingRule: "", countingRuleText: "", totals: {tradesOpened: 0, reversals: 0, fills: 0, orders: 0, closes: 0, winningCloses: 0, losingCloses: 0, notes: 0, unclearReasons: 0, realizedRupees: null, pnlStatus: "", pnlLabel: "Loading…", unknownQuantity: 0, tradingDays: 0, stayedOutDays: 0, daysMayBeIncomplete: 0}, days: [], bySymbol: [], truncated: false})
+tradeLimit = Query("get_trade_limit", {period: $period}, {fromDate: "", toDate: "", period: "", today: "", clamped: false, rangeNote: "", tracking: false, trackedFrom: "", trackedTo: "", currentLimit: 0, shortResult: "", limitChangeNote: "", resultLabel: "", limit: 0, stoppedAtLimitDays: 0, reachedLimitDays: 0, inProgressAtLimitDays: 0, days: [], countedTrades: []})
+recentTrades = Query("get_recent_trades", {period: $period, limit: 10}, {fromDate: "", toDate: "", period: "", today: "", clamped: false, rangeNote: "", totalTrades: 0, trades: [], truncated: false, mayBeIncomplete: false, chargesIncluded: false})
+filters = FilterBar([PeriodPicker($period, [{value: "this_week", label: "This week"}, {value: "last_week", label: "Last week"}, {value: "this_month", label: "This month"}, {value: "last_month", label: "Last month"}])])
+realizedPnlKpi = pnl.realizedRupees == null ? Kpi("Realized P&L", pnl.pnlLabel, null, null, null, pnl.pnlLabel) : Kpi("Realized P&L", pnl.realizedRupees, {type: "currency", currency: "INR", decimals: 2}, null, null, pnl.pnlLabel)
+tradesOpenedKpi = Kpi("Trades opened", activity.totals.tradesOpened, "number")
+tradeLimitKpi = tradeLimit.tracking ? Kpi("Daily trade limit", tradeLimit.currentLimit, {type: "number", suffix: " trades a day"}, null, null, tradeLimit.shortResult) : Kpi("Daily trade limit", "Not set", null, null, null, tradeLimit.shortResult)
+leadKpis = Kpis([realizedPnlKpi, tradesOpenedKpi, tradeLimitKpi])
+lead = Section("", [leadKpis])
+pnlCardSubtitle = pnl.rangeNote ? "Daily, before charges · empty days had no closed positions or unknown P&L · " + pnl.rangeNote : "Daily, before charges · empty days had no closed positions or unknown P&L"
+pnlChart = Bars(pnl.days.date, [Series("Realized P&L", pnl.days.realizedRupees)], {type: "currency", currency: "INR", decimals: 2}, "vertical")
+pnlCard = Card("Realized P&L", [pnlChart], "half", pnlCardSubtitle)
+activityCardSubtitle = activity.rangeNote ? "Trades opened per day · position openings, not every fill · " + activity.rangeNote : "Trades opened per day · position openings, not every fill"
+activityChart = TimeSeries(activity.days.date, [Series("Trades opened", activity.days.tradesOpened)], "area", "number", false, null, null, null, "linear")
+activityCard = Card("Trading activity", [activityChart], "half", activityCardSubtitle)
+row1 = Row([pnlCard, activityCard], 400)
+unknownPnlTable = Table([Column("Instrument", pnl.unknownPnl.symbol, "primary"), Column("Date", pnl.unknownPnl.date, "date"), Column("Quantity", pnl.unknownPnl.quantity, "number", "number"), Column("Reason", pnl.unknownPnl.reason, "text")])
+unknownPnlSubtitle = pnl.rangeNote ? "P&L can't be matched for these trades · " + pnl.rangeNote : "P&L can't be matched for these trades"
+unknownPnlCard = Card("Trades with unknown P&L", [unknownPnlTable], "half", unknownPnlSubtitle)
+tradeLimitTable = Table([Column("Date", tradeLimit.days.date, "date"), Column("Trades", tradeLimit.days.trades, "number", "number"), Column("Status", tradeLimit.days.statusLabel, "badge", null, {"Under limit": "neutral", "At limit, in progress": "warning", "Stopped at limit": "good", "Exceeded": "bad"}), Column("Incomplete reason", tradeLimit.days.incompleteReason, "text")])
+tradeLimitStat = Stat(tradeLimit.currentLimit, {type: "number", suffix: " trades a day"}, null, null, tradeLimit.shortResult)
+tradeLimitTrackedCard = tradeLimit.limitChangeNote ? Card("Daily trade limit", [tradeLimitStat, tradeLimitTable], "half", tradeLimit.limitChangeNote) : Card("Daily trade limit", [tradeLimitStat, tradeLimitTable], "half")
+tradeLimitNotSetCard = Card("Daily trade limit", [KeyValues([KeyValue("Status", "Not set")])], "half", "Ask Vayu in chat to set a daily trade limit")
+tradeLimitCard = tradeLimit.tracking ? tradeLimitTrackedCard : tradeLimitNotSetCard
+row2 = Row([unknownPnlCard, tradeLimitCard], 400)
+recentTradesTable = Table([Column("Instrument", recentTrades.trades.symbol, "primary"), Column("Side", recentTrades.trades.side, "chip"), Column("Exchange", recentTrades.trades.exchange, "text"), Column("Entered", recentTrades.trades.entryDate, "date"), Column("P&L", recentTrades.trades.realizedRupees, "number", {type: "currency", currency: "INR", decimals: 2}), Column("Result", recentTrades.trades.resultLabel, "badge", null, {"Win": "good", "Loss": "bad", "Breakeven": "neutral", "Open": "neutral", "Partly closed": "warning", "Unknown P&L": "warning"})])
+recentTradesEmpty = KeyValues([KeyValue("Trades", "No trades in this period")])
+recentTradesContent = recentTrades.totalTrades > 0 ? [recentTradesTable] : [recentTradesEmpty]
+recentTradesSubtitle = recentTrades.rangeNote ? "Latest positions opened · P&L before charges · " + recentTrades.rangeNote : "Latest positions opened · P&L before charges"
+recentTradesCard = Card("Recent trades", recentTradesContent, "full", recentTradesSubtitle)
+row3 = Row([recentTradesCard], 400)
+main = Section("", [row1, row2, row3])
+]]>openui:end

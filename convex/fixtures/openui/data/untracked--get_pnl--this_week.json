@@ -1,0 +1,97 @@
+{
+  "assumptions": [],
+  "byInstrument": [],
+  "chargesIncluded": false,
+  "clamped": false,
+  "days": [
+    {
+      "date": "2026-11-23",
+      "executions": 0,
+      "isToday": false,
+      "pnlLabel": "No realized P&L (no positions closed)",
+      "pnlStatus": "none",
+      "realizedRupees": null,
+      "stayedOut": false,
+      "unknownQuantity": 0,
+      "weekday": "Mon"
+    },
+    {
+      "date": "2026-11-24",
+      "executions": 0,
+      "isToday": false,
+      "pnlLabel": "No realized P&L (no positions closed)",
+      "pnlStatus": "none",
+      "realizedRupees": null,
+      "stayedOut": false,
+      "unknownQuantity": 0,
+      "weekday": "Tue"
+    },
+    {
+      "date": "2026-11-25",
+      "executions": 0,
+      "isToday": false,
+      "pnlLabel": "No realized P&L (no positions closed)",
+      "pnlStatus": "none",
+      "realizedRupees": null,
+      "stayedOut": false,
+      "unknownQuantity": 0,
+      "weekday": "Wed"
+    },
+    {
+      "date": "2026-11-26",
+      "executions": 0,
+      "isToday": false,
+      "pnlLabel": "No realized P&L (no positions closed)",
+      "pnlStatus": "none",
+      "realizedRupees": null,
+      "stayedOut": false,
+      "unknownQuantity": 0,
+      "weekday": "Thu"
+    },
+    {
+      "date": "2026-11-27",
+      "executions": 0,
+      "isToday": false,
+      "pnlLabel": "No realized P&L (no positions closed)",
+      "pnlStatus": "none",
+      "realizedRupees": null,
+      "stayedOut": false,
+      "unknownQuantity": 0,
+      "weekday": "Fri"
+    },
+    {
+      "date": "2026-11-28",
+      "executions": 0,
+      "isToday": true,
+      "pnlLabel": "No realized P&L (no positions closed)",
+      "pnlStatus": "none",
+      "realizedRupees": null,
+      "stayedOut": false,
+      "unknownQuantity": 0,
+      "weekday": "Sat"
+    },
+    {
+      "date": "2026-11-29",
+      "executions": 0,
+      "isToday": false,
+      "pnlLabel": "No realized P&L (no positions closed)",
+      "pnlStatus": "none",
+      "realizedRupees": null,
+      "stayedOut": false,
+      "unknownQuantity": 0,
+      "weekday": "Sun"
+    }
+  ],
+  "fromDate": "2026-11-23",
+  "losingCloses": 0,
+  "period": "this_week",
+  "pnlLabel": "No realized P&L (no positions closed)",
+  "pnlStatus": "none",
+  "rangeNote": null,
+  "realizedRupees": null,
+  "toDate": "2026-11-29",
+  "today": "2026-11-28",
+  "unknownPnl": [],
+  "unknownQuantity": 0,
+  "winningCloses": 0
+}

@@ -1,0 +1,122 @@
+{
+  "assumptions": [
+    {
+      "date": "2026-11-24",
+      "note": "Sold 75 NIFTY26DEC24500CE on 2026-11-24 with no earlier buy on record; treated as opening a short position.",
+      "symbol": "NIFTY26DEC24500CE"
+    }
+  ],
+  "byInstrument": [
+    {
+      "pnlLabel": "₹100.00 before charges",
+      "pnlStatus": "complete",
+      "realizedRupees": 100,
+      "symbol": "SBIN",
+      "unknownQuantity": 0
+    },
+    {
+      "pnlLabel": "₹5.00 before charges",
+      "pnlStatus": "complete",
+      "realizedRupees": 5,
+      "symbol": "RELIANCE",
+      "unknownQuantity": 0
+    },
+    {
+      "pnlLabel": "−₹505.00 before charges",
+      "pnlStatus": "complete",
+      "realizedRupees": -505,
+      "symbol": "INFY",
+      "unknownQuantity": 0
+    },
+    {
+      "pnlLabel": "P&L unknown (missing cost basis or contract size)",
+      "pnlStatus": "unknown",
+      "realizedRupees": null,
+      "symbol": "HDFCBANK",
+      "unknownQuantity": 15
+    },
+    {
+      "pnlLabel": "₹1,537.50 before charges",
+      "pnlStatus": "complete",
+      "realizedRupees": 1537.5,
+      "symbol": "NIFTY26DEC24500CE",
+      "unknownQuantity": 0
+    },
+    {
+      "pnlLabel": "₹200.00 before charges",
+      "pnlStatus": "complete",
+      "realizedRupees": 200,
+      "symbol": "TATASTEEL",
+      "unknownQuantity": 0
+    },
+    {
+      "pnlLabel": "P&L unknown (missing cost basis or contract size)",
+      "pnlStatus": "unknown",
+      "realizedRupees": null,
+      "symbol": "CRUDEOIL26DECFUT",
+      "unknownQuantity": 1
+    }
+  ],
+  "chargesIncluded": false,
+  "clamped": false,
+  "days": [
+    {
+      "date": "2026-11-23",
+      "executions": 5,
+      "isToday": false,
+      "pnlLabel": "₹205.00 before charges",
+      "pnlStatus": "complete",
+      "realizedRupees": 205,
+      "stayedOut": false,
+      "unknownQuantity": 0,
+      "weekday": "Mon"
+    },
+    {
+      "date": "2026-11-24",
+      "executions": 6,
+      "isToday": false,
+      "pnlLabel": "−₹605.00 before charges (partial: P&L of 15 units unknown)",
+      "pnlStatus": "partial",
+      "realizedRupees": -605,
+      "stayedOut": false,
+      "unknownQuantity": 15,
+      "weekday": "Tue"
+    },
+    {
+      "date": "2026-11-25",
+      "executions": 5,
+      "isToday": false,
+      "pnlLabel": "₹1,737.50 before charges (partial: P&L of 1 units unknown)",
+      "pnlStatus": "partial",
+      "realizedRupees": 1737.5,
+      "stayedOut": false,
+      "unknownQuantity": 1,
+      "weekday": "Wed"
+    }
+  ],
+  "fromDate": "2026-11-23",
+  "losingCloses": 2,
+  "period": "custom",
+  "pnlLabel": "₹1,337.50 before charges (partial: P&L of 16 units unknown)",
+  "pnlStatus": "partial",
+  "rangeNote": null,
+  "realizedRupees": 1337.5,
+  "toDate": "2026-11-25",
+  "today": "2026-11-28",
+  "unknownPnl": [
+    {
+      "date": "2026-11-24",
+      "quantity": 15,
+      "reason": "Sold 15 HDFCBANK on 2026-11-24, but there's no earlier buy on record, so the cost basis and P&L are unknown.",
+      "symbol": "HDFCBANK"
+    },
+    {
+      "date": "2026-11-25",
+      "quantity": 1,
+      "reason": "CRUDEOIL26DECFUT quantities are in lots and the contract multiplier isn't on record, so this P&L is unknown.",
+      "symbol": "CRUDEOIL26DECFUT"
+    }
+  ],
+  "unknownQuantity": 16,
+  "winningCloses": 4
+}

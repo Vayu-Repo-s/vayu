@@ -1,0 +1,819 @@
+/* Vayu global stylesheet (frontend.md §8).
+   Layer order, lowest to highest: Tailwind theme/base (preflight + element resets), OpenUI's
+   layered build, the legacy Vayu CSS, Clerk auth screens, then Tailwind components/utilities. So shadcn components
+   and utility classes always beat legacy rules, and legacy rules can still override OpenUI.
+   Import OpenUI CSS only here. */
+@layer theme, base, openui, legacy, clerk-auth, components, utilities;
+
+/* Tailwind without the global preflight: legacy screens rely on browser defaults (p/dd margins,
+   unclassed h2 sizes, native input borders, inline svg). shadcn parts get a scoped reset below.
+   Switch to plain @import "tailwindcss" once legacy.css is gone. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+@import "@openuidev/react-ui/layered/styles/index.css";
+@import "./legacy.css" layer(legacy);
+
+/* Legacy markup uses className="list-item"; don't let Tailwind turn it into display:list-item. */
+@source not inline("list-item");
+
+@custom-variant dark (&:is(.dark *));
+
+/* Vayu design system (`.agents/skills/vayu_design_skill`): Linear Web light + dark tokens,
+   #5E6AD2 indigo-violet accent, 95% neutral surfaces, 1px hairlines over shadows.
+   Trading text colours pass WCAG AA on their canvas in both modes. Keep in step with
+   components/VayuThemeProvider.tsx (OpenUI themes) and app/legacy.css (:root aliases). */
+:root {
+  color-scheme: light;
+  --radius: 0.5rem; /* sm 4px · md 6px · lg 8px · xl 12px */
+
+  /* Surfaces (4 tiers: frame, canvas, subtle container, floating overlay) */
+  --app-frame: #f4f5f8;
+  --background: #ffffff;
+  --foreground: #171721;
+  --card: #fafafb;
+  --card-elevated: #ffffff;
+  --card-foreground: #171721;
+  --popover: #ffffff;
+  --popover-foreground: #171721;
+
+  /* Interactive neutrals */
+  --secondary: #f2f3f6;
+  --secondary-hover: #e8eaef;
+  --secondary-foreground: #1d1f24;
+  --muted: #f7f8fa;
+  --muted-foreground: #6b6f76;
+  --subtle-foreground: #8a8f98;
+  --accent: #f2f3f6;
+  --accent-active: #ebecef;
+  --accent-foreground: #171721;
+
+  /* Hairlines and inputs */
+  --border: #e6e8eb;
+  --border-subtle: #eceef2;
+  --input: #dfe1e6;
+  --input-background: #ffffff;
+
+  /* Linear primary accent */
+  --primary: #5e6ad2;
+  --primary-hover: #4f5bc3;
+  --primary-active: #444fb3;
+  --primary-soft: rgba(94, 106, 210, 0.1);
+  --primary-foreground: #ffffff;
+  --link: #4f5bc3;
+  --ring: #5e6ad2;
+
+  --destructive: #e5484d;
+  --destructive-hover: #dc3e42;
+  --destructive-soft: #fdf0f2;
+
+  /* Trading semantics. *-mark for bars/dots, plain for text. */
+  --gain: #297a57;
+  --gain-mark: #30a46c;
+  --gain-soft: #ecf6f1;
+  --loss: #c83e4d;
+  --loss-mark: #e5484d;
+  --loss-soft: #fdf0f2;
+  --warning: #9a5b00;
+  --warning-mark: #e5a000;
+  --warning-soft: #fef6e7;
+
+  /* Charts */
+  --chart-1: #5e6ad2;
+  --chart-2: #26b5ce;
+  --chart-3: #30a46c;
+  --chart-4: #e5a000;
+  --chart-5: #e5484d;
+  --chart-grid: #efeff2;
+  --chart-area: rgba(94, 106, 210, 0.14);
+
+  /* Sidebar sits on the outer frame */
+  --sidebar: #f4f5f8;
+  --sidebar-foreground: #2b2d33;
+  --sidebar-muted: #6b6f76;
+  --sidebar-hover: #ecedf1;
+  --sidebar-primary: #5e6ad2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e5e7ec;
+  --sidebar-accent-foreground: #171721;
+  --sidebar-border: #e6e8eb;
+  --sidebar-ring: #5e6ad2;
+
+  /* Elevation: floating overlays only */
+  --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-toast: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-canvas: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --scrim: rgba(15, 17, 21, 0.28);
+
+  /* Motion */
+  --ease-linear-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --duration-instant: 80ms;
+  --duration-fast: 120ms;
+  --duration-overlay: 140ms;
+  --duration-panel: 180ms;
+}
+
+.dark {
+  color-scheme: dark;
+  --app-frame: #08090a;
+  --background: #101113;
+  --foreground: #f4f5f8;
+  --card: #141518;
+  --card-elevated: #18191d;
+  --card-foreground: #f4f5f8;
+  --popover: #18191d;
+  --popover-foreground: #f4f5f8;
+
+  --secondary: #1c1d21;
+  --secondary-hover: #24262b;
+  --secondary-foreground: #e2e4e9;
+  --muted: #151619;
+  --muted-foreground: #8a8f98;
+  --subtle-foreground: #62666d;
+  --accent: #1a1c20;
+  --accent-active: #202227;
+  --accent-foreground: #f4f5f8;
+
+  --border: #222428;
+  --border-subtle: #1a1c20;
+  --input: #292b30;
+  --input-background: #121316;
+
+  --primary: #5e6ad2;
+  --primary-hover: #6e7ae2;
+  --primary-active: #525ec4;
+  --primary-soft: rgba(94, 106, 210, 0.18);
+  --primary-foreground: #ffffff;
+  --link: #828fff;
+  --ring: #5e6ad2;
+
+  --destructive: #e5484d;
+  --destructive-hover: #f2555a;
+  --destructive-soft: rgba(229, 72, 77, 0.14);
+
+  --gain: #3dd68c;
+  --gain-mark: #30a46c;
+  --gain-soft: rgba(61, 214, 140, 0.12);
+  --loss: #f26372;
+  --loss-mark: #e5484d;
+  --loss-soft: rgba(242, 99, 114, 0.12);
+  --warning: #f5a623;
+  --warning-mark: #f5a623;
+  --warning-soft: rgba(245, 166, 35, 0.12);
+
+  --chart-1: #6e7ae2;
+  --chart-2: #26b5ce;
+  --chart-3: #3dd68c;
+  --chart-4: #f5a623;
+  --chart-5: #f26372;
+  --chart-grid: rgba(255, 255, 255, 0.06);
+  --chart-area: rgba(110, 122, 226, 0.18);
+
+  --sidebar: #08090a;
+  --sidebar-foreground: #d0d3da;
+  --sidebar-muted: #8a8f98;
+  --sidebar-hover: #141518;
+  --sidebar-primary: #5e6ad2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1c1d21;
+  --sidebar-accent-foreground: #f4f5f8;
+  --sidebar-border: #1e2024;
+  --sidebar-ring: #5e6ad2;
+
+  --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-modal: 0 20px 56px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-toast: 0 6px 20px rgba(0, 0, 0, 0.5);
+  --shadow-canvas: none;
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-inter), Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-app-frame: var(--app-frame);
+  --color-card-elevated: var(--card-elevated);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent-active: var(--accent-active);
+  --color-border-subtle: var(--border-subtle);
+  --color-input-background: var(--input-background);
+  --color-primary-active: var(--primary-active);
+  --color-primary-soft: var(--primary-soft);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-warning: var(--warning);
+  --color-warning-mark: var(--warning-mark);
+  --color-warning-soft: var(--warning-soft);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --shadow-popover: var(--shadow-popover);
+  --shadow-modal: var(--shadow-modal);
+  --shadow-toast: var(--shadow-toast);
+  --shadow-canvas: var(--shadow-canvas);
+  --ease-linear-out: var(--ease-linear-out);
+  --ease-snappy: var(--ease-snappy);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-area: var(--chart-area);
+  --color-gain: var(--gain);
+  --color-gain-mark: var(--gain-mark);
+  --color-gain-soft: var(--gain-soft);
+  --color-loss: var(--loss);
+  --color-loss-mark: var(--loss-mark);
+  --color-loss-soft: var(--loss-soft);
+  --color-link: var(--link);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Preflight, scoped to shadcn parts (every components/ui element has data-slot) and to
+   opt-in `.tw` containers for new Tailwind-only markup. */
+@layer base {
+  :is([data-slot], .tw, .tw *),
+  :is([data-slot], .tw, .tw *)::before,
+  :is([data-slot], .tw, .tw *)::after {
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--border);
+  }
+  :is(button, input, select, textarea):is([data-slot], .tw *) {
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    border-radius: 0;
+    appearance: none;
+  }
+  :is(button, [role="button"]):is([data-slot], .tw *):not(:disabled) {
+    cursor: pointer;
+  }
+  :is(h1, h2, h3, h4, h5, h6):is(.tw *) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  :is(ol, ul, menu):is(.tw *) {
+    list-style: none;
+  }
+  :is(img, svg, video, canvas):is([data-slot], .tw *) {
+    display: block;
+    vertical-align: middle;
+  }
+  ::placeholder {
+    color: var(--subtle-foreground);
+    opacity: 1;
+  }
+}
+
+/* Reduced-motion contract (vayu_design_skill motion reference §2). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Element resets (moved from the old globals.css; they sit after Tailwind preflight). */
+@layer base {
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family:
+      var(--font-inter),
+      Inter,
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  a {
+    color: var(--link);
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin-block-start: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--text);
+  }
+  :where(strong, b, th, h1, h2, h3, h4, h5, h6) {
+    font-weight: 600;
+  }
+}
+
+/* Vayu AI floats over the workspace: a pill while closed, a card (or a phone sheet) while open. */
+@layer components {
+  .assistant-pill {
+    position: fixed;
+    z-index: 40;
+    bottom: 20px;
+    left: calc(var(--shell-nav) + (100vw - var(--shell-nav)) / 2);
+    translate: -50% 0;
+  }
+  .assistant-pill-keys {
+    @apply ml-1 flex items-center gap-1;
+  }
+  .assistant-pill-keys kbd {
+    @apply inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-white/20 px-1.5 font-sans text-xs font-medium;
+  }
+  .assistant-window {
+    @apply fixed z-45 flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[12px] border border-solid border-border bg-popover text-popover-foreground shadow-modal;
+    right: 16px;
+    bottom: 16px;
+    width: min(420px, calc(100vw - 32px));
+    height: min(760px, calc(100dvh - 32px));
+  }
+  .assistant-window[hidden] {
+    display: none;
+  }
+  .assistant-window[data-large="true"] {
+    inset: 16px 16px 16px calc(var(--shell-nav) + 16px);
+    width: auto;
+    height: auto;
+  }
+  @media (width < 48rem) {
+    .assistant-pill {
+      left: 50%;
+      bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+    .assistant-window,
+    .assistant-window[data-large="true"] {
+      @apply z-55 w-full rounded-b-none;
+      inset: auto 0 var(--chat-offset, 0px);
+      height: min(
+        640px,
+        max(270px, calc(var(--chat-viewport, 100dvh) * 0.76)),
+        var(--chat-viewport, 100dvh)
+      );
+    }
+    .assistant-window[data-sheet="true"][data-large="true"] {
+      height: var(--chat-viewport, 100dvh);
+    }
+  }
+
+  @keyframes vayu-shimmer {
+    0% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: -100% 50%;
+    }
+  }
+
+  .vayu-status-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--muted-foreground) 0%,
+      var(--muted-foreground) 35%,
+      var(--foreground) 50%,
+      var(--muted-foreground) 65%,
+      var(--muted-foreground) 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: vayu-shimmer 1.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vayu-status-shimmer {
+      animation: none;
+      background: none;
+      color: var(--muted-foreground);
+    }
+  }
+
+  .vayu-chat-markdown .openui-markdown-renderer {
+    display: block;
+    color: var(--foreground);
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer p {
+    display: block;
+    color: var(--foreground);
+    font-size: 15px;
+    line-height: 1.55;
+    margin-block: 0 10px;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer p:has(+ p) {
+    margin-bottom: 10px;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--foreground);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-block: 14px 6px;
+  }
+  .vayu-chat-markdown
+    .openui-markdown-renderer
+    :is(h1, h2, h3, h4, h5, h6):has(+ p) {
+    margin-bottom: 6px;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer :is(ul, ol) {
+    margin-block: 6px 10px;
+    padding-left: 18px;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer ul {
+    list-style-type: disc;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer ol {
+    list-style-type: decimal;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer li {
+    color: var(--foreground);
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 4px;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer li > p {
+    margin-block: 0;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer li :is(ul, ol) {
+    margin-block: 4px 0;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer pre {
+    overflow-x: auto;
+    white-space: pre;
+    margin-block: 8px;
+    border-radius: 10px;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer .openui-table-container,
+  .vayu-chat-markdown .openui-markdown-renderer table {
+    display: block;
+    overflow-x: auto;
+    margin-block: 8px;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer > :first-child {
+    margin-top: 0;
+  }
+  .vayu-chat-markdown .openui-markdown-renderer > :last-child {
+    margin-bottom: 0;
+  }
+
+}
+
+/* ECharts renderers for the dashboard's TimeSeries and Bars (components/dashboard-charts). */
+.vayu-chart-plot {
+  position: relative;
+  min-height: 200px;
+  margin-top: 4px;
+}
+.vayu-chart-empty,
+.vayu-chart-unavailable {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 160px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--openui-dashboard-ink-muted, var(--muted-foreground));
+  font-size: 13px;
+}
+.vayu-chart-unavailable p {
+  max-width: 32ch;
+  margin: 0;
+}
+.vayu-chart-note {
+  margin: 8px 0 0;
+  color: var(--openui-dashboard-ink-muted, var(--muted-foreground));
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Card content stays mounted in the dashboard's theme and chart-query tree. */
+.vayu-card-frame,
+.vayu-card-inline,
+.vayu-card-content {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.vayu-card-inline { min-height: var(--openui-dashboard-row-h, auto); }
+.vayu-card-content > .openui-dashboard-card { flex: 1 1 auto; }
+.vayu-card-frame .openui-dashboard-card-head {
+  padding-inline-end: 40px;
+  min-height: 32px;
+}
+.vayu-card-frame .openui-dashboard-card-title { overflow-wrap: anywhere; }
+button.vayu-card-action {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--openui-dashboard-ink-secondary);
+  background: var(--openui-dashboard-surface);
+  cursor: pointer;
+}
+button.vayu-card-action:hover { background: var(--accent); }
+button.vayu-card-action:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+html:has(.vayu-expanded-card[open]), body:has(.vayu-expanded-card[open]) { overflow: hidden; }
+dialog.vayu-expanded-card {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: calc(100vw - 48px);
+  height: calc(100dvh - 48px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--openui-dashboard-ink);
+  background: var(--openui-dashboard-surface);
+  border: 1px solid var(--openui-dashboard-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-modal);
+}
+.vayu-expanded-card::backdrop { background: var(--scrim); }
+.vayu-expanded-card[open] { display: flex; }
+.vayu-expanded-card .vayu-card-content > .openui-dashboard-card {
+  padding: clamp(16px, 3vw, 40px);
+  border: 0;
+  box-shadow: none;
+  min-height: 0;
+}
+.vayu-expanded-card button.vayu-card-action {
+  inset-block-start: clamp(14px, 2.5vw, 32px);
+  inset-inline-end: clamp(14px, 2.5vw, 32px);
+}
+.vayu-expanded-card .openui-dashboard-card-title { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.vayu-expanded-card .openui-dashboard-card-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.vayu-expanded-card :is(.openui-dashboard-card-body, .openui-dashboard-state-content):has(> .openui-dashboard-chart) {
+  display: flex;
+  flex-direction: column;
+}
+.vayu-expanded-card .openui-dashboard-chart { display: flex; min-height: min(45dvh, 360px); }
+.vayu-expanded-card .openui-dashboard-stat { order: 1; }
+.vayu-expanded-card .openui-dashboard-legend { order: 1; }
+.vayu-expanded-card .openui-dashboard-table-wrap { max-height: none; overflow: auto; }
+.dashboard-render-host .openui-dashboard-kpis .openui-dashboard-kpi {
+  padding: 12px 16px;
+  min-height: 0;
+}
+/* Unlayered override so OpenUI goober runtime CSS cannot re-ellipsis long KPI text. */
+.vayu-app .dashboard-render-host .openui-dashboard-kpi-text-value,
+.vayu-app .dashboard-render-host .openui-dashboard-kpi-label,
+.vayu-app .dashboard-render-host .openui-dashboard-kpi-hint,
+.vayu-app .dashboard-render-host .openui-dashboard-kpi-compact-label,
+.vayu-app .dashboard-render-host .openui-dashboard-kpi-body span,
+.vayu-app .dashboard-render-host .openui-dashboard-kpi-split-legend > span {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  margin-block: 0;
+}
+.vayu-app .dashboard-render-host .openui-dashboard-kpi-value.openui-dashboard-kpi-text {
+  font-size: 18px;
+}
+@media (max-width: 767px) {
+  dialog.vayu-expanded-card { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .vayu-card-inline { min-height: min(var(--openui-dashboard-row-h, 0px), 75vw); }
+}
+.vayu-expanded-card .openui-dashboard-card-body > .openui-dashboard-stat + .openui-dashboard-chart,
+.vayu-expanded-card .openui-dashboard-state-content > .openui-dashboard-stat + .openui-dashboard-chart {
+  display: flex;
+  flex-direction: column;
+}
+
+.vayu-card-inline .openui-dashboard-card-subtitle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Inline chat chart cards (components/harness/ChartCard.tsx).
+   Scoped to .vayu-card-inline so expanded <dialog.vayu-expanded-card> keeps full chrome. */
+.vayu-chart-card-body {
+  min-width: 0;
+}
+.vayu-chart-card-body .openui-artifact-chrome {
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.vayu-chart-card-body .openui-artifact-content {
+  min-height: 220px;
+  overflow: visible;
+}
+.vayu-chart-card-body .openui-dashboard-dashboard {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  background: transparent;
+}
+.vayu-chart-card-body .openui-dashboard-section {
+  gap: 0;
+}
+.vayu-chart-card-body .vayu-card-inline > .vayu-card-content > .openui-dashboard-card {
+  padding: 12px 16px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+@media (min-width: 640px) {
+  .vayu-chart-card-body .vayu-card-inline > .vayu-card-content > .openui-dashboard-card {
+    padding: 14px 20px 18px;
+  }
+}
+.vayu-chart-card-body .vayu-card-inline .openui-dashboard-card-head {
+  align-items: center;
+}
+.vayu-chart-card-body .vayu-card-inline .openui-dashboard-card-title {
+  display: none;
+}
+.vayu-chart-card-body .vayu-card-inline .openui-dashboard-card-subtitle {
+  margin-top: 0;
+}
+.vayu-chart-card-body .vayu-card-inline ~ button.vayu-card-action {
+  inset-block-start: 10px;
+  inset-inline-end: 12px;
+}
+@media (min-width: 640px) {
+  .vayu-chart-card-body .vayu-card-inline ~ button.vayu-card-action {
+    inset-inline-end: 16px;
+  }
+}
+
+.vayu-trades-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--openui-dashboard-space-sm, 12px);
+  min-width: 0;
+}
+.vayu-trade-feed {
+  list-style: none;
+  margin: 0 calc(-1 * var(--openui-dashboard-space-sm, 12px));
+  padding: 0;
+}
+.vayu-trade-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px var(--openui-dashboard-space-sm, 12px);
+  border-bottom: 1px solid var(--openui-dashboard-grid, var(--chart-grid));
+  border-radius: var(--openui-dashboard-radius-sm, 8px);
+  transition: background-color 150ms ease;
+}
+.vayu-trade-row:last-child {
+  border-bottom-color: transparent;
+}
+.vayu-trade-row:hover {
+  background: var(--openui-dashboard-surface-subtle, var(--muted));
+}
+.vayu-trade-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.vayu-trade-symbol {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--openui-dashboard-ink, var(--foreground));
+  overflow-wrap: anywhere;
+}
+.vayu-trade-meta {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--openui-dashboard-ink-muted, var(--muted-foreground));
+}
+.vayu-trade-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.vayu-trade-amount,
+.vayu-trade-status-text {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--openui-dashboard-ink, var(--foreground));
+}
+.vayu-trade-status-text[data-tone="neutral"] {
+  font-weight: 500;
+  color: var(--openui-dashboard-ink-muted, var(--muted-foreground));
+}
+:is(.vayu-trade-amount, .vayu-trade-status-text)[data-tone="good"] {
+  color: var(--openui-dashboard-good, var(--gain));
+}
+:is(.vayu-trade-amount, .vayu-trade-status-text)[data-tone="bad"] {
+  color: var(--openui-dashboard-bad, var(--loss));
+}
+:is(.vayu-trade-amount, .vayu-trade-status-text)[data-tone="warning"] {
+  color: var(--openui-dashboard-warning, var(--warning));
+}
+.vayu-trade-sublabel {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--openui-dashboard-ink-muted, var(--muted-foreground));
+}
+.vayu-trade-feed-empty {
+  margin: 0;
+  padding: 16px 0;
+  font-size: 13px;
+  color: var(--openui-dashboard-ink-muted, var(--muted-foreground));
+}
+.vayu-trades-foot {
+  margin-top: 2px;
+}
+@container (max-width: 380px) {
+  .vayu-trade-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .vayu-trade-outcome {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

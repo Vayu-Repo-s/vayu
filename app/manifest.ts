@@ -1,0 +1,10 @@
+import type { MetadataRoute } from "next";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "Vayu Trading Journal",
+    short_name: "Vayu",
+    start_url: "/",
+    display: "standalone",
+  };
+}

@@ -1,0 +1,18 @@
+/* Standalone upload page (upload.html): system fonts, no external resources (CSP allows only inline styles). */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f4f5f8; color: #171721; line-height: 1.45; -webkit-font-smoothing: antialiased;
+}
+.up-root { max-width: 640px; margin: 0 auto; padding: 48px 16px; display: grid; gap: 10px; }
+.up-card { background: #fff; border: 1px solid #e7e8ec; border-radius: 14px; overflow: hidden; }
+.up-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.up-head h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.up-mark {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px;
+  background: #0f1872; color: #fff; font-size: 13px; font-weight: 700;
+}
+.up-next { padding: 10px 12px; border-radius: 10px; background: #f1f2fb; color: #0f1872; }
+.up-foot { padding: 0 4px; margin: 0; }
+@media (max-width: 480px) { .up-root { padding: 16px 10px; } }
