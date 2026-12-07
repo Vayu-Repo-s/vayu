@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Inter } from "next/font/google";
 import { VayuThemeProvider } from "@/components/VayuThemeProvider";
 import { ThemeModeProvider } from "@/components/ThemeMode";
-import { DEFAULT_THEME, THEME_INIT_SCRIPT } from "@/lib/theme";
+import { DEFAULT_THEME, FAVICON_HREFS, FAVICON_ID, THEME_INIT_SCRIPT } from "@/lib/theme";
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import { ConvexClientProvider } from "@/components/ConvexClientProvider";
@@ -21,6 +21,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Vayu — Trading Journal",
   description: "Your trading journal, reviews, habits, and live dashboards.",
+  icons: {
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,6 +32,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // server's default attributes may differ from the DOM React hydrates.
     <html lang="en" className={DEFAULT_THEME} data-openui-theme={DEFAULT_THEME} suppressHydrationWarning>
       <head>
+        <link
+          id={FAVICON_ID}
+          rel="icon"
+          href={FAVICON_HREFS[DEFAULT_THEME]}
+          sizes="16x16 32x32 48x48"
+          suppressHydrationWarning
+        />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className={inter.variable}>

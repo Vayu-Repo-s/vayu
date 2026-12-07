@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  FAVICON_ID,
   THEME_INIT_SCRIPT,
   THEME_STORAGE_KEY,
   parseThemeMode,
@@ -26,6 +27,11 @@ function fakeBrowser(opts: {
   const classes = new Set<string>();
   const attrs = new Map<string, string>();
   const style: { colorScheme?: string } = {};
+  let faviconHref = "/favicon.ico";
+  const favicon = {
+    getAttribute: () => faviconHref,
+    setAttribute: (_: string, value: string) => { faviconHref = value; },
+  };
   const mediaListeners = new Set<Listener>();
   const media = {
     matches: !!opts.prefersDark,
@@ -69,7 +75,11 @@ function fakeBrowser(opts: {
   };
   return {
     win,
-    document: { documentElement },
+    document: {
+      documentElement,
+      getElementById: (id: string) => id === FAVICON_ID ? favicon : null,
+    },
+    faviconHref: () => faviconHref,
     store,
     html: () => ({
       dark: classes.has("dark"),
@@ -152,6 +162,7 @@ describe("no-flash init script", () => {
     runInitScript(b);
     const want = dark ? "dark" : "light";
     expect(b.html()).toEqual({ dark, openui: want, scheme: want });
+    expect(b.faviconHref()).toBe(dark ? "/favicon.ico" : "/favicon-light.ico");
   });
 });
 
@@ -202,9 +213,11 @@ describe("theme store", () => {
     readHook().setMode("dark");
     expect(b.store.get(THEME_STORAGE_KEY)).toBe("dark");
     expect(b.html()).toEqual({ dark: true, openui: "dark", scheme: "dark" });
+    expect(b.faviconHref()).toBe("/favicon.ico");
     readHook().setMode("light");
     expect(b.store.get(THEME_STORAGE_KEY)).toBe("light");
     expect(b.html()).toEqual({ dark: false, openui: "light", scheme: "light" });
+    expect(b.faviconHref()).toBe("/favicon-light.ico");
   });
 
   it("still applies the choice when storage is blocked", () => {
@@ -222,9 +235,11 @@ describe("theme store", () => {
     expect(b.storageListenerCount()).toBe(1);
     b.setPrefersDark(true);
     expect(b.html()).toEqual({ dark: true, openui: "dark", scheme: "dark" });
+    expect(b.faviconHref()).toBe("/favicon.ico");
     expect(mod.__themeSnapshotForTests()).toBe("system:dark");
     b.setPrefersDark(false);
     expect(b.html().dark).toBe(false);
+    expect(b.faviconHref()).toBe("/favicon-light.ico");
     unsubscribe();
     expect(b.mediaListenerCount()).toBe(0);
     expect(b.storageListenerCount()).toBe(0);
